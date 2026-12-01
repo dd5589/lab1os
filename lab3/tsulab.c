@@ -1,21 +1,32 @@
-#include <linux/kernel.h>
+#include <linux/init.h>
 #include <linux/module.h>
+#include <linux/kernel.h>
 #include <linux/proc_fs.h>
 #include <linux/uaccess.h>
-#include <linux/string.h>
+#include <linux/ktime.h>
 
+MODULE_LICENSE("GPL");
+
+#define PROC_NAME "tsulab"
 static struct proc_dir_entry *proc_file;
 
 static ssize_t procfile_read(struct file *file, char __user *buffer,
                             size_t buffer_length, loff_t *offset)
 {
-    char message[] = "Tomsk\n";
-    size_t length;
+    char message[100];
+    int length;
+    unsigned int uptime_sec;
 
     if (*offset != 0)
         return 0;
 
-    length = min(strlen(message), buffer_length);
+    uptime_sec = (unsigned int)ktime_get_seconds();
+    length = snprintf(message, sizeof(message), "Uptime: %u seconds\n", uptime_sec);
+    
+    if (length < 0)
+        return -EINVAL;
+    if (length > buffer_length)
+        length = buffer_length;
 
     if (copy_to_user(buffer, message, length))
         return -EFAULT;
@@ -32,7 +43,7 @@ static int __init tsulab_init(void)
 {
     pr_info("Welcome to the Tomsk State University\n");
 
-    proc_file = proc_create("tsulab", 0644, NULL, &proc_file_ops);
+    proc_file = proc_create(PROC_NAME, 0444, NULL, &proc_file_ops);
     if (!proc_file)
         return -ENOMEM;
 
@@ -47,7 +58,3 @@ static void __exit tsulab_exit(void)
 
 module_init(tsulab_init);
 module_exit(tsulab_exit);
-
-MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Student");
-MODULE_DESCRIPTION("TSU Linux kernel module practice");
