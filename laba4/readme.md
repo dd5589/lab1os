@@ -102,10 +102,13 @@ work 2: stage 2/3
 work 1 finished
 work 3: stage 1/3
 work 3 finished
+https://github.com/dd5589/lab1os/blob/main/img/insmod.png
 
 Фрагмент лога при выгрузке:
 Waiting for works to finish...
 Tomsk State University forever!
+https://github.com/dd5589/lab1os/blob/main/img/rmmod.png
+
 
 Результат
 
