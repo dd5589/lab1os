@@ -12,17 +12,7 @@
 Используемые технологии
 
     C
-    Linux Kernel Module API
-    Linux Workqueue API (alloc_workqueue, queue_work, flush_workqueue)
-    Динамическая память (kmalloc, kfree)
-    Макрос container_of()
-    msleep()
-    struct work_struct
-    Linux Procfs (/proc)
-    ktime_get_seconds()
-    module_init() и module_exit()
     GCC
-    Make / Kbuild
     Debian/Ubuntu Linux
     Oracle VM VirtualBox
 
